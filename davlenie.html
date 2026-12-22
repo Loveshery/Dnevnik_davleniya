@@ -2,322 +2,293 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#8b7ec8">
-<title>Давление</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Дневник давления</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#cfc3e8">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#f3f0fa;color:#2d2a3e;padding-bottom:76px}
-header{background:linear-gradient(135deg,#8b7ec8,#6d5bb5);color:#fff;padding:16px 18px 14px;position:sticky;top:0;z-index:10;border-radius:0 0 20px 20px;box-shadow:0 2px 10px rgba(109,91,181,.25)}
-header h1{font-size:20px;font-weight:600}
-header p{font-size:12px;opacity:.85;margin-top:2px}
-main{padding:14px 12px;max-width:560px;margin:0 auto}
-.tab{display:none}.tab.active{display:block}
-.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 6px rgba(45,42,62,.07)}
-.phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.phead .t{font-size:16px;font-weight:600}
-.phead .badge{font-size:11px;background:#efeafb;color:#6d5bb5;padding:3px 9px;border-radius:10px}
-.row{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid #f1eef8}
-.row:last-child{border-bottom:none}
-.row .lbl{flex:1;min-width:96px;font-size:12.5px;line-height:1.25;color:#4a4560}
-.row .lbl small{display:block;color:#9a92b8;font-size:10.5px}
-.inp{width:52px;padding:7px 4px;border:1.5px solid #e4dff2;border-radius:9px;font-size:14px;text-align:center;background:#faf9fe;color:#2d2a3e}
-.inp:focus{outline:none;border-color:#8b7ec8;background:#fff}
-.inp.t{width:82px;padding:6px 4px;font-size:12px}
-.fld{display:flex;align-items:center;gap:6px;margin-bottom:10px}
-.fld label{font-size:13px;color:#4a4560;white-space:nowrap}
-.fld input,.fld select{flex:1;padding:9px 10px;border:1.5px solid #e4dff2;border-radius:10px;font-size:14px;background:#faf9fe}
-.fld input:focus,.fld select:focus{outline:none;border-color:#8b7ec8}
-.btn{display:inline-block;border:none;border-radius:12px;padding:11px 18px;font-size:14.5px;font-weight:600;cursor:pointer}
-.btn.p{background:linear-gradient(135deg,#8b7ec8,#6d5bb5);color:#100;width:100%}
-.btn.p{color:#fff}
-.btn.g{background:#efeafb;color:#6d5bb5}
-.btn.d{background:#fdeaea;color:#c0504d}
-.btnrow{display:flex;gap:8px;margin-top:4px}
-.btnrow .btn{flex:1}
-.dayhdr{display:flex;justify-content:space-between;align-items:baseline;padding:12px 4px 6px}
-.dayhdr b{font-size:14.5px}
-.dayhdr .avg{font-size:12px;color:#6d5bb5}
-.rec{background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;box-shadow:0 1px 5px rgba(45,42,62,.06)}
-.rec .meta{font-size:11.5px;color:#9a92b8;margin-bottom:6px}
-.rec .vals{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.plq{padding:4px 10px;border-radius:9px;font-weight:600;font-size:14px}
-.plq.g{background:#e6f6ea;color:#2e7d43}.plq.o{background:#fdf1e0;color:#b26a1b}.plq.r{background:#fdeaea;color:#c0504d}
-.pul{font-size:12px;color:#9a92b8;margin-left:auto}
-.rec .acts{display:flex;gap:6px;margin-top:8px}
-.rec .acts button{border:none;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
-canvas{width:100%;display:block}
-#editpanel{position:fixed;inset:0;background:rgba(45,42,62,.45);z-index:50;display:none;align-items:flex-end}
-#editpanel.show{display:flex}
-#editpanel .inner{background:#fff;border-radius:20px 20px 0 0;padding:18px 16px 24px;width:100%;max-width:560px;margin:0 auto;max-height:85vh;overflow:auto}
-#editpanel h3{font-size:17px;margin-bottom:12px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 12px rgba(45,42,62,.1);z-index:20;padding:6px 0 max(6px,env(safe-area-inset-bottom))}
-nav button{flex:1;background:none;border:none;font-size:11px;color:#9a92b8;padding:6px 0;cursor:pointer}
-nav button .ic{display:block;font-size:20px;margin-bottom:2px}
-nav button.act{color:#6d5bb5;font-weight:600}
-.hint{font-size:12px;color:#9a92b8;padding:4px 2px 10px}
-.empty{text-align:center;color:#9a92b8;padding:30px 10px;font-size:13.5px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#faf6f0;color:#4a4458;padding-bottom:84px}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 20px}
+.header{background:linear-gradient(135deg,#e6ddf5,#f6e3ea);border-radius:22px;padding:18px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 14px rgba(120,100,160,.10)}
+.header .heart{font-size:40px}
+.header h1{font-size:22px;color:#5a4e78}
+.card{background:#fff;border-radius:20px;padding:16px;margin-top:14px;box-shadow:0 3px 10px rgba(120,100,160,.08)}
+.date-row{display:flex;align-items:center;gap:10px}
+.date-row label{font-weight:600;color:#5a4e78;white-space:nowrap}
+.date-row input{flex:1;border:1.5px solid #e4dced;border-radius:14px;padding:10px 12px;font-size:17px;background:#fdfbf7;color:#4a4458}
+.hint{color:#9a92ab;font-size:14px;margin-top:8px}
+.period{margin-top:14px}
+.period-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.period-title{font-weight:700;font-size:18px;color:#5a4e78}
+.cnt{background:#e6ddf5;color:#5a4e78;border-radius:12px;padding:3px 12px;font-size:14px;font-weight:600}
+.mrow{padding:10px 0;border-bottom:1px dashed #ece5f4}
+.mrow:last-child{border-bottom:none}
+.mlabel{font-weight:600;color:#5a4e78;font-size:15px;margin-bottom:6px}
+.mfields{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mfields input.num{width:70px;border:1.5px solid #e4dced;border-radius:14px;padding:10px 8px;font-size:17px;text-align:center;background:#fdfbf7;color:#4a4458}
+.mfields input.time{width:108px;border:1.5px solid #e4dced;border-radius:14px;padding:10px 8px;font-size:15px;background:#fdfbf7;color:#4a4458}
+input:focus{outline:none;border-color:#b9a7dd}
+.btn{border:none;border-radius:16px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:linear-gradient(135deg,#b9a7dd,#d9b3cd);color:#fff;width:100%;margin-top:14px;box-shadow:0 4px 12px rgba(150,120,190,.25)}
+.btn-small{background:#efe9f7;color:#5a4e78;font-size:14px;padding:8px 14px;border-radius:12px;font-weight:600}
+.btn-del{background:#fdeaea;color:#b25b5b;font-size:14px;padding:8px 14px;border-radius:12px;font-weight:600}
+.day{margin-top:14px}
+.day-head{display:flex;align-items:center;justify-content:space-between;background:#efe9f7;border-radius:14px;padding:10px 14px}
+.day-date{font-weight:700;color:#5a4e78}
+.day-avg{font-weight:700;color:#5a4e78;font-size:15px}
+.entry{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #eee7f6;border-radius:16px;padding:10px 12px;margin-top:8px;flex-wrap:wrap}
+.entry .info{flex:1;min-width:140px}
+.entry .t{font-weight:700;color:#5a4e78;font-size:15px}
+.entry .d{color:#9a92ab;font-size:13px}
+.vals{font-weight:700;font-size:16px;color:#4a4458}
+.badge{border-radius:10px;padding:3px 10px;font-size:13px;font-weight:700}
+.b-green{background:#d9efdb;color:#3d7a44}
+.b-orange{background:#f7e6cc;color:#9a6b1f}
+.b-red{background:#f6d3d3;color:#a83a3a}
+.entry .acts{display:flex;gap:6px}
+.empty{color:#9a92ab;text-align:center;padding:26px 10px;font-size:15px}
+.chart-box{overflow-x:auto}
+svg text{font-family:'Segoe UI',Arial,sans-serif}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1.5px solid #eee7f6;display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(120,100,160,.10);z-index:10}
+.nav button{flex:1;border:none;background:none;border-radius:14px;padding:8px 4px;font-size:12px;font-weight:700;color:#9a92ab;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button .ico{font-size:22px}
+.nav button.active{background:#efe9f7;color:#5a4e78}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<header>
-  <h1>🫀 Дневник давления</h1>
-  <p id="subt"></p>
-</header>
-<main>
-  <!-- ЗАПИСЬ -->
-  <section class="tab active" id="tab-record">
+<div class="wrap">
+  <div class="header">
+    <div class="heart">🫀</div>
+    <div><h1>Дневник давления</h1></div>
+  </div>
+
+  <div id="tab-zapis">
     <div class="card">
-      <div class="fld"><label>📅 Дата</label><input type="date" id="recdate"></div>
+      <div class="date-row"><label>📅 Дата</label><input type="date" id="f-date"></div>
       <div class="hint">Время подставится само, когда начнёте вводить цифры. Его и дату можно менять.</div>
     </div>
     <div id="periods"></div>
-  </section>
-  <!-- ИСТОРИЯ -->
-  <section class="tab" id="tab-history">
-    <div id="histlist"></div>
-  </section>
-  <!-- ГРАФИК -->
-  <section class="tab" id="tab-graph">
-    <div class="card">
-      <div id="graphsum" style="font-size:13px;color:#4a4560;margin-bottom:8px"></div>
-      <canvas id="chart" height="260"></canvas>
-      <div class="hint" style="margin-top:8px">Крупные точки — среднее за день, маленькие — отдельные замеры. Пунктир — граница 120/80.</div>
-      <div style="font-size:12px;color:#4a4560;text-align:center">
-        <span style="color:#c0504d">▬ верхнее</span> &nbsp; <span style="color:#4a8fd4">▬ нижнее</span>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- ПАНЕЛЬ РЕДАКТИРОВАНИЯ -->
-<div id="editpanel"><div class="inner">
-  <h3>✏️ Изменить запись</h3>
-  <div class="fld"><label>📅 Дата</label><input type="date" id="ed-date"></div>
-  <div class="fld"><label>⏰ Время</label><input type="time" id="ed-time"></div>
-  <div class="fld"><label>Время суток</label><select id="ed-period"><option value="morning">Утро</option><option value="day">День</option><option value="evening">Вечер</option></select></div>
-  <div class="fld"><label>Рука</label><select id="ed-arm"><option value="right">Правая</option><option value="left">Левая</option></select></div>
-  <div class="fld"><label>Замер</label><select id="ed-num"><option value="1">1-й</option><option value="2">2-й</option></select></div>
-  <div class="fld"><label>Верхнее</label><input type="number" id="ed-sys" inputmode="numeric"></div>
-  <div class="fld"><label>Нижнее</label><input type="number" id="ed-dia" inputmode="numeric"></div>
-  <div class="fld"><label>Пульс</label><input type="number" id="ed-pul" inputmode="numeric"></div>
-  <div class="btnrow">
-    <button class="btn d" onclick="delEdited()">Удалить</button>
-    <button class="btn p" onclick="saveEdit()">Сохранить</button>
+    <button class="btn btn-main" id="btn-save">Сохранить</button>
   </div>
-  <div class="btnrow"><button class="btn g" onclick="closeEdit()">Отмена</button></div>
-</div></div>
 
-<nav>
-  <button class="act" data-t="record" onclick="showTab('record')"><span class="ic">✏️</span>Запись</button>
-  <button data-t="history" onclick="showTab('history')"><span class="ic">📋</span>История</button>
-  <button data-t="graph" onclick="showTab('graph')"><span class="ic">📈</span>График</button>
+  <div id="tab-istoria" class="hidden">
+    <div class="card" id="history-list"></div>
+  </div>
+
+  <div id="tab-grafik" class="hidden">
+    <div class="card"><div class="chart-box" id="chart"></div></div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button id="nav-zapis" class="active"><span class="ico">✏️</span>Запись</button>
+  <button id="nav-istoria"><span class="ico">📋</span>История</button>
+  <button id="nav-grafik"><span class="ico">📈</span>График</button>
 </nav>
 
 <script>
-var PERIODS={morning:'Утро',day:'День',evening:'Вечер'};
-var ARMS={right:'Правая рука',left:'Левая рука'};
-var PICON={morning:'🌅',day:'☀️',evening:'🌙'};
-var records=[];var editId=null;
-try{records=JSON.parse(localStorage.getItem('bp_records')||'[]')}catch(e){records=[]}
-// перенос старых данных (без руки/замера)
-records.forEach(function(r){if(!r.arm)r.arm='right';if(!r.num)r.num=1});
-function save(){localStorage.setItem('bp_records',JSON.stringify(records))}
-function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function nowTime(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
-function fmtDate(s){var p=s.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
-function cls(s,d){if(s>=140||d>=90)return'r';if(s>=130||d>=85)return'o';return'g'}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 
-function buildPeriods(){
-  var box=document.getElementById('periods');box.innerHTML='';
-  ['morning','day','evening'].forEach(function(per){
-    var rows='';
-    [['right',1],['right',2],['left',1],['left',2]].forEach(function(m){
-      var id=per+'-'+m[0]+'-'+m[1];
-      rows+='<div class="row"><div class="lbl">'+ARMS[m[0]]+' · <b>'+m[1]+'-й</b></div>'+
-        '<input class="inp" id="'+id+'-s" type="number" inputmode="numeric" placeholder="—" oninput="autoTime(this,\''+id+'\')">'+
-        '<input class="inp" id="'+id+'-d" type="number" inputmode="numeric" placeholder="—" oninput="autoTime(this,\''+id+'\')">'+
-        '<input class="inp" id="'+id+'-p" type="number" inputmode="numeric" placeholder="—">'+
-        '<input class="inp t" id="'+id+'-t" type="time"></div>';
+var PERIODS=[{id:'morning',name:'Утро',e:'🌅'},{id:'day',name:'День',e:'☀️'},{id:'evening',name:'Вечер',e:'🌙'}];
+var ROWS=[{hand:'right',hn:'Правая рука',nth:1},{hand:'right',hn:'Правая рука',nth:2},{hand:'left',hn:'Левая рука',nth:1},{hand:'left',hn:'Левая рука',nth:2}];
+var KEY='bp_diary_v1';
+var data=[];try{data=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){data=[]}
+var editingId=null;
+
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function pad(n){return (n<10?'0':'')+n}
+function nowHM(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function fmtDate(s){var p=s.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function periodName(id){for(var i=0;i<PERIODS.length;i++)if(PERIODS[i].id===id)return PERIODS[i].name;return ''}
+function handName(h){return h==='right'?'Правая рука':'Левая рука'}
+
+// ---------- форма ----------
+var periodsEl=document.getElementById('periods');
+PERIODS.forEach(function(p){
+  var html='<div class="card period"><div class="period-head"><div class="period-title">'+p.e+' '+p.name+'</div><div class="cnt" id="cnt-'+p.id+'">0/4</div></div>';
+  ROWS.forEach(function(r){
+    var id=p.id+'_'+r.hand+'_'+r.nth;
+    html+='<div class="mrow"><div class="mlabel">'+r.hn+' · <b>'+r.nth+'-й</b><br><span style="font-weight:400;color:#9a92ab;font-size:13px">верх · низ · пульс</span></div>';
+    html+='<div class="mfields"><input class="num" id="'+id+'_sys" type="number" inputmode="numeric" placeholder="—"><input class="num" id="'+id+'_dia" type="number" inputmode="numeric" placeholder="—"><input class="num" id="'+id+'_pulse" type="number" inputmode="numeric" placeholder="—"><input class="time" id="'+id+'_time" type="time"></div></div>';
+  });
+  html+='</div>';
+  periodsEl.insertAdjacentHTML('beforeend',html);
+});
+
+// автоподстановка времени
+document.querySelectorAll('input.num').forEach(function(inp){
+  inp.addEventListener('input',function(){
+    var parts=inp.id.split('_');
+    var timeEl=document.getElementById(parts[0]+'_'+parts[1]+'_'+parts[2]+'_time');
+    if(inp.value && timeEl && !timeEl.value) timeEl.value=nowHM();
+    updateCounts();
+  });
+});
+function updateCounts(){
+  PERIODS.forEach(function(p){
+    var n=0;
+    ROWS.forEach(function(r){
+      var v=document.getElementById(p.id+'_'+r.hand+'_'+r.nth+'_sys');
+      if(v&&v.value)n++;
     });
-    box.innerHTML+='<div class="card"><div class="phead"><span class="t">'+PICON[per]+' '+PERIODS[per]+'</span><span class="badge" id="b-'+per+'">0/4</span></div>'+rows+
-      '<div style="margin-top:10px"><button class="btn p" onclick="savePeriod(\''+per+'\')">Сохранить · '+PERIODS[per]+'</button></div></div>';
+    var el=document.getElementById('cnt-'+p.id);if(el)el.textContent=n+'/4';
   });
 }
-function autoTime(inp,id){
-  var t=document.getElementById(id+'-t');
-  if(!t.value)t.value=nowTime();
+
+function clearForm(){
+  document.getElementById('f-date').value=today();
+  ['sys','dia','pulse','time'].forEach(function(f){
+    PERIODS.forEach(function(p){ROWS.forEach(function(r){
+      var el=document.getElementById(p.id+'_'+r.hand+'_'+r.nth+'_'+f);
+      if(el)el.value='';
+    })});
+  });
+  editingId=null;
+  document.getElementById('btn-save').textContent='Сохранить';
+  updateCounts();
 }
-function getRid(date,per,arm,num){return date+'|'+per+'|'+arm+'|'+num}
-function savePeriod(per){
-  var date=document.getElementById('recdate').value||today();
-  var n=0;
-  [['right',1],['right',2],['left',1],['left',2]].forEach(function(m){
-    var id=per+'-'+m[0]+'-'+m[1];
-    var s=document.getElementById(id+'-s').value,d=document.getElementById(id+'-d').value,p=document.getElementById(id+'-p').value,t=document.getElementById(id+'-t').value;
-    if(s&&d){
-      n++;
-      var rid=getRid(date,per,m[0],m[1]);
-      var ex=records.find(function(r){return r.id===rid});
-      var obj={id:rid,date:date,time:t||nowTime(),period:per,arm:m[0],num:m[1],sys:+s,dia:+d,pulse:p?+p:null};
-      if(ex)Object.assign(ex,obj);else records.push(obj);
+document.getElementById('f-date').value=today();
+
+document.getElementById('btn-save').addEventListener('click',function(){
+  var date=document.getElementById('f-date').value||today();
+  if(editingId){
+    var e=null;
+    for(var i=0;i<data.length;i++)if(data[i].id===editingId)e=data[i];
+    if(e){
+      var id=e.period+'_'+e.hand+'_'+e.nth;
+      e.date=date;
+      e.sys=parseInt(document.getElementById(id+'_sys').value)||e.sys;
+      e.dia=parseInt(document.getElementById(id+'_dia').value)||e.dia;
+      e.pulse=parseInt(document.getElementById(id+'_pulse').value)||'';
+      e.time=document.getElementById(id+'_time').value||e.time;
+      save();clearForm();switchTab('istoria');renderAll();return;
     }
-  });
-  save();fillInputs();renderHistory();renderGraph();updateBadges();
-  if(n>0){toast('Сохранено: '+n+' замер(ов) · '+PERIODS[per])}
-}
-function updateBadges(){
-  var date=document.getElementById('recdate').value||today();
-  ['morning','day','evening'].forEach(function(per){
-    var c=records.filter(function(r){return r.date===date&&r.period===per}).length;
-    document.getElementById('b-'+per).textContent=c+'/4'+(c?' ✓':'');
-  });
-}
-function fillInputs(){
-  var date=document.getElementById('recdate').value||today();
-  ['morning','day','evening'].forEach(function(per){['right',1],['left',2];
-    [['right',1],['right',2],['left',1],['left',2]].forEach(function(m){
-      var id=per+'-'+m[0]+'-'+m[1];
-      var ex=records.find(function(r){return r.id===getRid(date,per,m[0],m[1])});
-      document.getElementById(id+'-s').value=ex?ex.sys:'';
-      document.getElementById(id+'-d').value=ex?ex.dia:'';
-      document.getElementById(id+'-p').value=ex&&ex.pulse?ex.pulse:'';
-      document.getElementById(id+'-t').value=ex?ex.time:'';
-    });
-  });
-  updateBadges();
+  }
+  var added=0;
+  PERIODS.forEach(function(p){ROWS.forEach(function(r){
+    var id=p.id+'_'+r.hand+'_'+r.nth;
+    var sys=document.getElementById(id+'_sys').value;
+    var dia=document.getElementById(id+'_dia').value;
+    if(sys&&dia){
+      data.push({id:Date.now()+'_'+id+'_'+Math.random().toString(36).slice(2,7),
+        date:date,time:document.getElementById(id+'_time').value||nowHM(),
+        period:p.id,hand:r.hand,nth:r.nth,
+        sys:parseInt(sys),dia:parseInt(dia),
+        pulse:document.getElementById(id+'_pulse').value?parseInt(document.getElementById(id+'_pulse').value):''});
+      added++;
+    }
+  })});
+  if(added===0){alert('Заполните хотя бы верхнее и нижнее давление');return}
+  save();clearForm();switchTab('istoria');renderAll();
+});
+
+// ---------- история ----------
+function badge(sys,dia){
+  if(sys>=140||dia>=90)return'<span class="badge b-red">высокое</span>';
+  if(sys>=130||dia>=85)return'<span class="badge b-orange">чуть выше</span>';
+  return'<span class="badge b-green">норма</span>';
 }
 function renderHistory(){
-  var box=document.getElementById('histlist');
-  var dates=[...new Set(records.map(function(r){return r.date}))].sort().reverse();
-  if(!dates.length){box.innerHTML='<div class="empty">Пока нет записей.<br>Первая — на вкладке «Запись» 💜</div>';return}
-  box.innerHTML='';
-  dates.forEach(function(date){
-    var rs=records.filter(function(r){return r.date===date}).sort(function(a,b){return a.time<b.time?-1:1});
-    var avgS=Math.round(rs.reduce(function(s,r){return s+r.sys},0)/rs.length);
-    var avgD=Math.round(rs.reduce(function(s,r){return s+r.dia},0)/rs.length);
-    var html='<div class="dayhdr"><b>'+fmtDate(date)+'</b><span class="avg">среднее: '+avgS+'/'+avgD+'</span></div>';
-    rs.forEach(function(r){
-      var c=cls(r.sys,r.dia);
-      html+='<div class="rec"><div class="meta">'+(r.time||'')+' · '+PICON[r.period]+' '+PERIODS[r.period]+' · '+ARMS[r.arm]+', '+r.num+'-й замер</div>'+
-        '<div class="vals"><span class="plq '+c+'">'+r.sys+'/'+r.dia+'</span>'+(r.pulse?'<span class="pul">❤️ '+r.pulse+'</span>':'')+'</div>'+
-        '<div class="acts"><button class="g" style="background:#efeafb;color:#6d5bb5" onclick="openEdit(\''+r.id+'\')">Изменить</button>'+
-        '<button style="background:#fdeaea;color:#c0504d" onclick="delRec(\''+r.id+'\')">Удалить</button></div></div>';
+  var el=document.getElementById('history-list');
+  if(data.length===0){el.innerHTML='<div class="empty">Пока нет записей. Сделайте первый замер 🌿</div>';return}
+  var days={};
+  data.forEach(function(e){(days[e.date]=days[e.date]||[]).push(e)});
+  var ds=Object.keys(days).sort().reverse();
+  var html='';
+  ds.forEach(function(d){
+    var arr=days[d].slice().sort(function(a,b){return a.time<b.time?-1:1});
+    var s=0,q=0;arr.forEach(function(e){s+=e.sys;q+=e.dia});
+    html+='<div class="day"><div class="day-head"><div class="day-date">📅 '+fmtDate(d)+'</div><div class="day-avg">среднее '+Math.round(s/arr.length)+'/'+Math.round(q/arr.length)+'</div></div>';
+    arr.forEach(function(e){
+      html+='<div class="entry"><div class="info"><div class="t">'+esc(e.time)+' · '+periodName(e.period)+'</div><div class="d">'+handName(e.hand)+' · '+e.nth+'-й замер'+(e.pulse?' · пульс '+e.pulse:'')+'</div></div>';
+      html+='<div><span class="vals">'+e.sys+'/'+e.dia+'</span> '+badge(e.sys,e.dia)+'</div>';
+      html+='<div class="acts"><button class="btn-small" onclick="editEntry(\''+e.id+'\')">Изменить</button><button class="btn-del" onclick="delEntry(\''+e.id+'\')">Удалить</button></div></div>';
     });
-    box.innerHTML+=html;
+    html+='</div>';
   });
+  el.innerHTML=html;
 }
-function delRec(id){
+window.editEntry=function(id){
+  var e=null;for(var i=0;i<data.length;i++)if(data[i].id===id)e=data[i];
+  if(!e)return;
+  editingId=id;clearForm();editingId=id;
+  document.getElementById('f-date').value=e.date;
+  var eid=e.period+'_'+e.hand+'_'+e.nth;
+  document.getElementById(eid+'_sys').value=e.sys;
+  document.getElementById(eid+'_dia').value=e.dia;
+  document.getElementById(eid+'_pulse').value=e.pulse||'';
+  document.getElementById(eid+'_time').value=e.time;
+  document.getElementById('btn-save').textContent='Сохранить изменения';
+  updateCounts();switchTab('zapis');
+};
+window.delEntry=function(id){
   if(!confirm('Удалить эту запись?'))return;
-  records=records.filter(function(r){return r.id!==id});
-  save();renderHistory();renderGraph();fillInputs();updateBadges();
-}
-function openEdit(id){
-  editId=id;var r=records.find(function(x){return x.id===id});if(!r)return;
-  document.getElementById('ed-date').value=r.date;
-  document.getElementById('ed-time').value=r.time;
-  document.getElementById('ed-period').value=r.period;
-  document.getElementById('ed-arm').value=r.arm;
-  document.getElementById('ed-num').value=r.num;
-  document.getElementById('ed-sys').value=r.sys;
-  document.getElementById('ed-dia').value=r.dia;
-  document.getElementById('ed-pul').value=r.pulse||'';
-  document.getElementById('editpanel').classList.add('show');
-}
-function closeEdit(){document.getElementById('editpanel').classList.remove('show');editId=null}
-function saveEdit(){
-  var r=records.find(function(x){return x.id===editId});if(!r)return;
-  var date=document.getElementById('ed-date').value||r.date;
-  var per=document.getElementById('ed-period').value;
-  var arm=document.getElementById('ed-arm').value;
-  var num=+document.getElementById('ed-num').value;
-  var s=document.getElementById('ed-sys').value,d=document.getElementById('ed-dia').value;
-  if(!s||!d){alert('Введите верхнее и нижнее давление');return}
-  r.date=date;r.time=document.getElementById('ed-time').value||r.time;
-  r.period=per;r.arm=arm;r.num=num;
-  r.sys=+s;r.dia=+d;r.pulse=document.getElementById('ed-pul').value?+document.getElementById('ed-pul').value:null;
-  r.id=getRid(date,per,arm,num);
-  var dup=records.find(function(x){return x.id===r.id&&x!==r});
-  if(dup){r.id=r.id+'#'+Date.now()}
-  save();closeEdit();renderHistory();renderGraph();fillInputs();updateBadges();
-}
-function delEdited(){if(confirm('Удалить эту запись?')){records=records.filter(function(x){return x.id!==editId});save();closeEdit();renderHistory();renderGraph();fillInputs();updateBadges()}}
-function showTab(t){
-  document.querySelectorAll('.tab').forEach(function(s){s.classList.remove('active')});
-  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('act',b.dataset.t===t)});
-  document.getElementById('tab-'+t).classList.add('active');
-  if(t==='history')renderHistory();
-  if(t==='graph')renderGraph();
-}
-function toast(msg){
-  var el=document.createElement('div');el.textContent=msg;
-  el.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#2d2a3e;color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;z-index:99;box-shadow:0 4px 14px rgba(0,0,0,.3)';
-  document.body.appendChild(el);setTimeout(function(){el.remove()},2200);
-}
-function renderGraph(){
-  var cv=document.getElementById('chart');
-  var dpr=window.devicePixelRatio||1;
-  var W=cv.clientWidth||360,H=260;
-  cv.width=W*dpr;cv.height=H*dpr;
-  var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
-  ctx.clearRect(0,0,W,H);
-  var dates=[...new Set(records.map(function(r){return r.date}))].sort();
-  var sum=document.getElementById('graphsum');
-  if(dates.length===0){ctx.fillStyle='#9a92b8';ctx.font='14px sans-serif';ctx.textAlign='center';ctx.fillText('Нет данных для графика',W/2,H/2);sum.textContent='';return}
-  var days=dates.map(function(d){
-    var rs=records.filter(function(r){return r.date===d});
-    return{date:d,sys:rs.reduce(function(s,r){return s+r.sys},0)/rs.length,dia:rs.reduce(function(s,r){return s+r.dia},0)/rs.length,pts:rs};
+  data=data.filter(function(e){return e.id!==id});
+  save();renderAll();
+};
+
+// ---------- график ----------
+function renderChart(){
+  var el=document.getElementById('chart');
+  if(data.length===0){el.innerHTML='<div class="empty">Добавьте записи — и здесь появится график 🌿</div>';return}
+  var days={};data.forEach(function(e){(days[e.date]=days[e.date]||[]).push(e)});
+  var ds=Object.keys(days).sort();
+  if(ds.length>14)ds=ds.slice(-14);
+  var W=340,H=210,L=38,R=10,T=14,B=40;
+  var yMin=40,yMax=180;
+  function Y(v){return T+(H-T-B)*(1-(v-yMin)/(yMax-yMin))}
+  function X(i,n){return L+(W-L-R)*(n===1?0.5:i/(n-1))}
+  var g='';
+  [60,80,100,120,140,160].forEach(function(v){
+    g+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="#ece5f4" stroke-width="1"/>';
+    g+='<text x="'+(L-4)+'" y="'+(Y(v)+4)+'" font-size="9" fill="#9a92ab" text-anchor="end">'+v+'</text>';
   });
-  var last=days[days.length-1];
-  var lc=cls(Math.round(last.sys),Math.round(last.dia));
-  sum.innerHTML='Последний день ('+fmtDate(last.date)+'): <span class="plq '+lc+'">'+Math.round(last.sys)+'/'+Math.round(last.dia)+'</span> · среднее за день';
-  var allV=records.flatMap(function(r){return[r.sys,r.dia]}).concat([120,80]);
-  var lo=Math.floor(Math.min.apply(null,allV)/10)*10-10,hi=Math.ceil(Math.max.apply(null,allV)/10)*10+10;
-  if(hi-lo<40)hi=lo+40;
-  var padL=38,padR=10,padT=12,padB=26,gw=W-padL-padR,gh=H-padT-padB;
-  function Y(v){return padT+gh*(hi-v)/(hi-lo)}
-  ctx.strokeStyle='#eee9f6';ctx.fillStyle='#9a92b8';ctx.font='10px sans-serif';ctx.textAlign='right';
-  for(var v=lo;v<=hi;v+=20){
-    ctx.beginPath();ctx.moveTo(padL,Y(v));ctx.lineTo(W-padR,Y(v));ctx.stroke();
-    ctx.fillText(v,padL-5,Y(v)+3);
+  g+='<line x1="'+L+'" y1="'+Y(120)+'" x2="'+(W-R)+'" y2="'+Y(120)+'" stroke="#c9a8d4" stroke-width="1.4" stroke-dasharray="5 4"/>';
+  g+='<line x1="'+L+'" y1="'+Y(80)+'" x2="'+(W-R)+'" y2="'+Y(80)+'" stroke="#a8c4d4" stroke-width="1.4" stroke-dasharray="5 4"/>';
+  function path(key,avg){
+    var pts=[];
+    if(avg){ds.forEach(function(d,i){pts.push([X(i,ds.length),Y(avg[d])])})}
+    else{ds.forEach(function(d,i){days[d].forEach(function(e){pts.push([X(i,ds.length),Y(e[key])])})})}
+    return pts;
   }
-  // пунктиры нормы
-  [[120,'rgba(46,125,67,.45)'],[80,'rgba(74,143,212,.45)']].forEach(function(n){
-    ctx.save();ctx.setLineDash([4,4]);ctx.strokeStyle=n[1];
-    ctx.beginPath();ctx.moveTo(padL,Y(n[0]));ctx.lineTo(W-padR,Y(n[0]));ctx.stroke();ctx.restore();
+  var sa={},da_={};
+  ds.forEach(function(d){var arr=days[d];var s=0,q=0;arr.forEach(function(e){s+=e.sys;q+=e.dia});sa[d]=Math.round(s/arr.length);da_[d]=Math.round(q/arr.length)});
+  var p1=path('sys',null),p2=path('dia',null);
+  function poly(pts){return pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
+  g+='<polyline points="'+poly(p1)+'" fill="none" stroke="#b9a7dd" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  g+='<polyline points="'+poly(p2)+'" fill="none" stroke="#d9b3cd" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  p1.forEach(function(p){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#fff" stroke="#b9a7dd" stroke-width="2"/>'});
+  p2.forEach(function(p){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#fff" stroke="#d9b3cd" stroke-width="2"/>'});
+  ds.forEach(function(d,i){
+    if(ds.length<=7||i%2===0){
+      var lbl=d.slice(8,10)+'.'+d.slice(5,7);
+      g+='<text x="'+X(i,ds.length)+'" y="'+(H-8)+'" font-size="9" fill="#9a92ab" text-anchor="middle">'+lbl+'</text>';
+    }
   });
-  var n=days.length;
-  function X(i){return n===1?padL+gw/2:padL+gw*i/(n-1)}
-  // подписи дат
-  ctx.fillStyle='#9a92b8';ctx.textAlign='center';ctx.font='10px sans-serif';
-  var step=Math.ceil(n/6);
-  days.forEach(function(d,i){if(i%step===0||i===n-1){var p=d.date.split('-');ctx.fillText(p[2]+'.'+p[1],X(i),H-8)}});
-  // отдельные замеры
-  days.forEach(function(d,i){
-    d.pts.forEach(function(r){
-      ctx.fillStyle='rgba(139,126,200,.30)';
-      ctx.beginPath();ctx.arc(X(i),Y(r.sys),3,0,7);ctx.fill();
-      ctx.beginPath();ctx.arc(X(i),Y(r.dia),3,0,7);ctx.fill();
-    });
-  });
-  // линия средних
-  function line(key,color){
-    ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.beginPath();
-    days.forEach(function(d,i){i?ctx.lineTo(X(i),Y(d[key])):ctx.moveTo(X(i),Y(d[key]))});
-    ctx.stroke();
-    days.forEach(function(d,i){
-      ctx.fillStyle=color;ctx.beginPath();ctx.arc(X(i),Y(d[key]),4.5,0,7);ctx.fill();
-      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(X(i),Y(d[key]),2,0,7);ctx.fill();
-    });
-  }
-  line('sys','#c0504d');line('dia','#4a8fd4');
+  g+='<text x="'+(W-R)+'" y="'+(Y(120)-5)+'" font-size="9" fill="#c9a8d4" text-anchor="end">120</text>';
+  g+='<text x="'+(W-R)+'" y="'+(Y(80)-5)+'" font-size="9" fill="#a8c4d4" text-anchor="end">80</text>';
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%">'+g+'</svg>';
 }
-document.getElementById('recdate').value=today();
-document.getElementById('recdate').addEventListener('change',function(){fillInputs()});
-buildPeriods();fillInputs();renderHistory();renderGraph();
-document.getElementById('subt').textContent='Каждый замер — отдельно. Всё хранится только на вашем телефоне.';
-window.addEventListener('resize',function(){renderGraph()});
+
+function renderAll(){renderHistory();renderChart()}
+
+// ---------- вкладки ----------
+var tabs=['zapis','istoria','grafik'];
+function switchTab(t){
+  tabs.forEach(function(x){document.getElementById('tab-'+x).classList.toggle('hidden',x!==t)});
+  tabs.forEach(function(x){document.getElementById('nav-'+x).classList.toggle('active',x===t)});
+  if(t==='istoria')renderHistory();
+  if(t==='grafik')renderChart();
+  window.scrollTo(0,0);
+}
+tabs.forEach(function(t){document.getElementById('nav-'+t).addEventListener('click',function(){switchTab(t)})});
+
+renderAll();
 </script>
 </body>
 </html>
